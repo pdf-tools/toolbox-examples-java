@@ -29,9 +29,9 @@ import java.util.stream.Collectors;
 import java.io.File;
 import java.io.IOException;
 import java.util.AbstractMap;
-import java.util.HashSet;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
-import java.util.Set;
 
 import com.pdftools.toolbox.ToolboxException;
 import com.pdftools.toolbox.Sdk;
@@ -87,7 +87,7 @@ public class ToolboxMergeAndCreateTableOfContents {
                     // Configure page copy options
                     PageCopyOptions copyOptions = new PageCopyOptions();
 
-                    Set<Map.Entry<String, PageList>> copiedPageLists = new HashSet<>(inPaths.length);
+                    List<Map.Entry<String, PageList>> copiedPageLists = new ArrayList<>(inPaths.length);
 
                     // A page number counter
                     int pageNumber = 2;
@@ -173,7 +173,7 @@ public class ToolboxMergeAndCreateTableOfContents {
         }
     }
 
-    private static Page createTableOfContents(Document outDoc, Set<Map.Entry<String, PageList>> copiedPageLists) throws IOException, ToolboxException
+    private static Page createTableOfContents(Document outDoc, List<Map.Entry<String, PageList>> copiedPageLists) throws IOException, ToolboxException
     {
         // Create a new page with size equal to the first page copied
         Page page = Page.create(outDoc, copiedPageLists.iterator().next().getValue().get(0).getSize());
